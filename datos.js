@@ -32,7 +32,7 @@ window.DRINK_LEAGUE = {
     "faithfulthebay":  { ronda1: "2026-09-16", ronda2: null },  // yadepositenme
     "ggama3g":         { ronda1: "2026-09-16", ronda2: null },
     "Pistoleros81":    { ronda1: "2026-09-15", ronda2: "2026-11-19" },  // Pistolero
-    "jcarlos2026":     { ronda1: null, ronda2: null },  // Los ex de la del Valle
+    "jcarlos2026":     { ronda1: "2026-12-15", ronda2: "2026-12-15" },  // Los ex de la del Valle
     "AlexBrug74":      { ronda1: "2026-09-18", ronda2: null },  // Lone Star Rangers
     "AlfredRCV":       { ronda1: "2026-09-15", ronda2: null },
   },
