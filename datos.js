@@ -53,6 +53,9 @@ window.DRINK_LEAGUE = {
     8: "2026-11-19",                                       // Wera 49ers $1,000
     9: "2026-11-19",                                       // Wera 49ers $1,000
     10: "2026-11-19",                                      // Wera 49ers $1,000
+    11: "2026-12-15",                                      // yadepositenme $1,000
+    12: { ganador: "2026-12-15", segundo: "2026-12-15" },  // Bad Beat: Wera 49ers $800, ggama3g $200
+    13: "2026-12-15",                                      // BetukaTuka $1,000
   },
 
   /* ---------- ADICIONALES ---------- */
