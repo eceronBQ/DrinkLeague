@@ -29,7 +29,7 @@ window.DRINK_LEAGUE = {
     "BetukaTuka":      { ronda1: "2026-09-21", ronda2: "2026-11-19" },
     "eluisft":         { ronda1: "2026-11-13", ronda2: "2026-11-13" },  // MachinGun
     "zaldoalejandra":  { ronda1: "2026-10-19", ronda2: null },  // Liquor Field
-    "faithfulthebay":  { ronda1: "2026-09-16", ronda2: null },  // yadepositenme
+    "faithfulthebay":  { ronda1: "2026-09-16", ronda2: "2026-10-06" },  // yadepositenme
     "ggama3g":         { ronda1: "2026-09-16", ronda2: "2026-11-19" },
     "Pistoleros81":    { ronda1: "2026-09-15", ronda2: "2026-11-19" },  // Pistolero
     "jcarlos2026":     { ronda1: "2026-12-15", ronda2: "2026-12-15" },  // Los ex de la del Valle
