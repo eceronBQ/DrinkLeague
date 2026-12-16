@@ -337,9 +337,11 @@
     return m ? m.w : null;
   };
 
-  function renderBracket(d) {
-    if (!d.winners || !d.winners.length) { $("bracket-body").innerHTML = ""; return; }
+  // Dibuja un bracket de Sleeper. Con soloCampeon (Baba Bowl) se omiten los juegos por el 3ro y 5to lugar.
+  function bracketHtml(d, partidos, { titulo, nota = "", soloCampeon = false }) {
+    if (!partidos || !partidos.length) return "";
     const T = d.teams;
+    const lista = soloCampeon ? partidos.filter((m) => !m.p || m.p === 1) : partidos;
     const pointsFor = (rid, round) => {
       const w = d.playoffStart + round - 1;
       const sm = d.semanas[w - 1];
@@ -347,16 +349,30 @@
       return x ? pts(x.p) : "";
     };
     const rounds = {};
-    for (const m of d.winners) (rounds[m.r] ||= []).push(m);
-    const nombreRonda = (r, total) => (r === total ? "FINALES" : r === total - 1 ? "SEMIFINALES" : "RONDA " + r);
+    for (const m of lista) (rounds[m.r] ||= []).push(m);
     const total = Math.max(...Object.keys(rounds).map(Number));
-    const cols = Object.entries(rounds).map(([r, ms]) => `<div class="round"><h4>${nombreRonda(Number(r), total)}</h4>${ms
+    const nombreRonda = (r) => (r === total ? (soloCampeon ? "FINAL" : "FINALES") : r === total - 1 ? "SEMIFINALES" : "RONDA " + r);
+    const cols = Object.entries(rounds).map(([r, ms]) => `<div class="round"><h4>${nombreRonda(Number(r))}</h4>${ms
       .sort((a, b) => (a.p || 0) - (b.p || 0))
       .map((m) => {
         const row = (rid) => rid ? `<div class="row ${m.w ? (m.w === rid ? "w" : "l") : ""}"><span>${esc(T[rid]?.nombre || "?")}</span><span>${pointsFor(rid, Number(r))}</span></div>` : '<div class="row l"><span>Por definir</span></div>';
-        return `<div class="bm">${m.p ? `<div class="tagp">POR EL LUGAR ${m.p}</div>` : ""}${row(m.t1)}${row(m.t2)}</div>`;
+        const tag = m.p ? (soloCampeon ? "FINAL DEL BABA BOWL" : `POR EL LUGAR ${m.p}`) : "";
+        return `<div class="bm">${tag ? `<div class="tagp">${tag}</div>` : ""}${row(m.t1)}${row(m.t2)}</div>`;
       }).join("")}</div>`).join("");
-    $("bracket-body").innerHTML = `<p class="sub-h" style="margin-top:18px">BRACKET DE PLAYOFFS</p><div class="bracket">${cols}</div>`;
+    const final = soloCampeon ? lista.find((m) => m.p === 1 && m.w) : null;
+    return `<p class="sub-h" style="margin-top:18px">${titulo}</p>${nota ? `<p class="note">${nota}</p>` : ""}
+      ${final ? `<p class="note">🍺 Campeón del Baba Bowl: <b class="y">${esc(T[final.w]?.nombre || "?")}</b></p>` : ""}
+      <div class="bracket">${cols}</div>`;
+  }
+
+  function renderBracket(d) {
+    $("bracket-body").innerHTML =
+      bracketHtml(d, d.winners, { titulo: "BRACKET DE PLAYOFFS" }) +
+      bracketHtml(d, d.losers, {
+        titulo: "BRACKET DEL BABA BOWL 🍺",
+        nota: `Los ${REGLAS.managers - d.playoffTeams} que no entraron a Playoffs. El que gana avanza; solo hay un campeón y se lleva ${money(REGLAS.baba)}.`,
+        soloCampeon: true,
+      });
   }
 
   function adicionales(d) {
